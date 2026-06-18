@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.6; }
+  50%       { transform: translateY(-8px) scale(1.3); opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float     { animation: float var(--dur, 1.5s) ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 3s linear infinite; }
+.animate-fade-in   { animation: fade-in 0.4s ease-out both; }
+
+@keyframes coin-fly {
+  0%   { transform: translateY(40px) scale(0.5) rotate(-20deg); opacity: 0; }
+  40%  { transform: translateY(-12px) scale(1.2) rotate(10deg); opacity: 1; }
+  70%  { transform: translateY(0px) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(0px) scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes bet-pop {
+  0%   { transform: scale(0.4) translateY(20px); opacity: 0; }
+  60%  { transform: scale(1.15) translateY(-4px); opacity: 1; }
+  80%  { transform: scale(0.95) translateY(0); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes bet-slide-out {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-24px) scale(0.9); }
+}
+
+.animate-coin-fly  { animation: coin-fly 0.5s cubic-bezier(.22,.68,0,1.4) both; }
+.animate-bet-pop   { animation: bet-pop 0.45s cubic-bezier(.22,.68,0,1.4) both; }
+.animate-bet-out   { animation: bet-slide-out 0.35s ease-in both; }
